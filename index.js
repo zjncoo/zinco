@@ -208,21 +208,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const moreButton = document.getElementById("btnTopRight");
   const dropdownMenu = document.getElementById("dropdownMenu");
   if (moreButton && dropdownMenu) {
-    const toggleMenu = (e) => {
-      e.preventDefault();
-      const isOpen = dropdownMenu.classList.toggle("open");
+    const setMenuOpen = (open) => {
+      dropdownMenu.classList.toggle("open", open);
       const navTop = document.getElementById("navTop");
-      if (navTop) navTop.classList.toggle("open", isOpen);
-      moreButton.textContent = isOpen ? "close" : "menu";
-      moreButton.classList.toggle("open", isOpen);
+      if (navTop) navTop.classList.toggle("open", open);
+      moreButton.textContent = open ? "close" : "menu";
+      moreButton.classList.toggle("open", open);
+      if (open) {
+        const searchInputEl = document.getElementById("search-input");
+        if (searchInputEl) {
+          setTimeout(() => searchInputEl.focus(), 60);
+        }
+      }
+    };
+    const toggleMenu = (e) => {
+      if (e) e.preventDefault();
+      setMenuOpen(!dropdownMenu.classList.contains("open"));
     };
     const handleClickOutside = (e) => {
       if (dropdownMenu.classList.contains("open") && !dropdownMenu.contains(e.target) && !moreButton.contains(e.target)) {
-        toggleMenu(e);
+        setMenuOpen(false);
       }
     };
     moreButton.addEventListener("click", toggleMenu);
     document.addEventListener("click", handleClickOutside);
+
+    // Keyboard shortcuts: Cmd/Ctrl+K or '/' opens menu & focuses search; Escape closes it
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (document.activeElement && document.activeElement.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        toggleMenu();
+        return;
+      }
+      if (e.key === "/" && !isTyping && !dropdownMenu.classList.contains("open")) {
+        e.preventDefault();
+        setMenuOpen(true);
+        return;
+      }
+      if (e.key === "Escape" && dropdownMenu.classList.contains("open")) {
+        setMenuOpen(false);
+      }
+    });
   }
 
   // --- GESTIONE SMOOTH SCROLL ANCORE (Delegata su document) ---

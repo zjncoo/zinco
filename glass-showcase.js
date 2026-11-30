@@ -531,6 +531,22 @@
         }
       });
     });
+
+    // Horizontal keyboard scrolling with ArrowLeft / ArrowRight on desktop showcase
+    document.addEventListener('keydown', (e) => {
+      if (isMobile || !trackEl) return;
+      const menu = document.getElementById('dropdownMenu');
+      if (menu && menu.classList.contains('open')) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (!isLocked && window.scrollY > 40) return;
+
+      e.preventDefault();
+      const step = 320;
+      targetX = clamp(targetX + (e.key === 'ArrowRight' ? -step : step), -maxTranslateX, 0);
+      startUpdateLoop();
+    });
   };
 
   /**

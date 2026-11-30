@@ -54,12 +54,15 @@ class ZincoFooter extends HTMLElement {
     <div class="footer-top">
       <div class="footer-contact-info">
         <h2>i'm always here</h2>
-        <a href="mailto:work@zinco.cc" class="footer-email"
-          style="color: black; text-decoration: underline;">work@zinco.cc</a>
+        <div class="footer-email-row">
+          <a href="mailto:work@zinco.cc" class="footer-email"
+            style="color: black; text-decoration: underline;">work@zinco.cc</a>
+          <button type="button" class="copy-email-btn cursor-target" data-copy-email="work@zinco.cc" aria-label="Copy email address">copy</button>
+        </div>
         <div class="footer-socials">
           <p class="social-links-text">
-            <a href="https://www.instagram.com/zjncoo/" target="_blank">INSTAGRAM</a> /
-            <a href="https://www.linkedin.com/in/francesco-zanchetta/" target="_blank">LINKEDIN</a>
+            <a href="https://www.instagram.com/zjncoo/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a> /
+            <a href="https://www.linkedin.com/in/francesco-zanchetta/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
           </p>
         </div>
       </div>
@@ -135,6 +138,98 @@ class ZincoFooter extends HTMLElement {
     `;
 
     this.setupFooterLabels();
+    this.setupUtilityActions();
+    this.setupProjectNav(base);
+  }
+
+  setupUtilityActions() {
+    if (window.__zincoUtilitiesBound) return;
+    window.__zincoUtilitiesBound = true;
+
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest && e.target.closest('[data-copy-email]');
+      if (copyBtn) {
+        const email = copyBtn.getAttribute('data-copy-email') || 'work@zinco.cc';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        }
+        const labelEl = copyBtn.querySelector('span') || copyBtn;
+        const orig = labelEl.textContent;
+        labelEl.textContent = 'copied';
+        copyBtn.classList.add('is-copied');
+        clearTimeout(copyBtn._copyTimer);
+        copyBtn._copyTimer = setTimeout(() => {
+          labelEl.textContent = orig;
+          copyBtn.classList.remove('is-copied');
+        }, 1600);
+        return;
+      }
+
+      const shareBtn = e.target.closest && e.target.closest('[data-share-page]');
+      if (shareBtn) {
+        const url = window.location.href;
+        const title = document.title || 'zinco';
+        if (navigator.share) {
+          navigator.share({ title, url }).catch(() => {});
+        } else {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          const labelEl = shareBtn.querySelector('span') || shareBtn;
+          const orig = labelEl.textContent;
+          labelEl.textContent = 'link copied';
+          shareBtn.classList.add('is-copied');
+          clearTimeout(shareBtn._shareTimer);
+          shareBtn._shareTimer = setTimeout(() => {
+            labelEl.textContent = orig;
+            shareBtn.classList.remove('is-copied');
+          }, 1600);
+        }
+      }
+    });
+  }
+
+  setupProjectNav(base) {
+    if (document.querySelector('.project-nav-bar')) return;
+    const internalProjects = FOOTER_PROJECT_GLASSES.filter(p => !p.href.startsWith('http'));
+    const currentPath = decodeURIComponent(window.location.pathname).toLowerCase();
+    const currentIndex = internalProjects.findIndex(p => currentPath.endsWith('/' + p.href.toLowerCase()));
+    if (currentIndex === -1) return;
+
+    const prev = internalProjects[(currentIndex - 1 + internalProjects.length) % internalProjects.length];
+    const next = internalProjects[(currentIndex + 1) % internalProjects.length];
+    const arrowLeft = '<svg class="custom-arrow-icon" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><line x1="9" y1="5" x2="1.5" y2="5"></line><polyline points="5 1.5 1.5 5 5 8.5"></polyline></svg>';
+    const arrowRight = '<svg class="custom-arrow-icon" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><line x1="1" y1="5" x2="8.5" y2="5"></line><polyline points="5 1.5 8.5 5 5 8.5"></polyline></svg>';
+
+    const navBar = document.createElement('nav');
+    navBar.className = 'project-nav-bar';
+    navBar.setAttribute('aria-label', 'Project navigation');
+    navBar.innerHTML = `
+      <a href="${base}${prev.href}" class="project-nav-link project-nav-link--prev cursor-target" aria-label="Previous project: ${prev.title}">
+        ${arrowLeft}
+        <span class="project-nav-meta">
+          <span class="project-nav-dir">previous</span>
+          <span class="project-nav-title">${prev.title}</span>
+        </span>
+      </a>
+      <button type="button" class="project-share-btn cursor-target" data-share-page aria-label="Share this project">
+        <span>share</span>
+      </button>
+      <a href="${base}${next.href}" class="project-nav-link project-nav-link--next cursor-target" aria-label="Next project: ${next.title}">
+        <span class="project-nav-meta">
+          <span class="project-nav-dir">next</span>
+          <span class="project-nav-title">${next.title}</span>
+        </span>
+        ${arrowRight}
+      </a>
+    `;
+
+    const mainContent = document.querySelector('.site-main-content');
+    if (mainContent) {
+      mainContent.appendChild(navBar);
+    } else if (this.parentNode) {
+      this.parentNode.insertBefore(navBar, this);
+    }
   }
 
   setupFooterLabels() {

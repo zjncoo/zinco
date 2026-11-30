@@ -39,12 +39,12 @@
     "type": "image",
     "subtype": "app-screenshot",
     "label": "Flower Cart",
-    "src": "img/CART.png"
+    "src": "img/CART.webp"
   },
   {
     "type": "image",
     "subtype": "app-screenshot",
     "label": "Label",
-    "src": "img/label fioreria del lago.png"
+    "src": "img/label fioreria del lago.webp"
   }
 ]

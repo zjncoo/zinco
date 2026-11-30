@@ -1,0 +1,21 @@
+{
+  "name": "zinco — Francesco Zanchetta",
+  "short_name": "zinco",
+  "description": "Communication design portfolio of Francesco Zanchetta.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "imghome/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "imghome/favicon_zinco.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
