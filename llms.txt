@@ -1,11 +1,12 @@
 # Francesco Zanchetta (zinco)
 
-> Francesco Zanchetta (alias **zinco**) is an award-winning Italian communication designer based in Lombardia / Milano, specialising in brand identities, visual systems, editorial publications, digital products, and local-first software design.
+> Francesco Zanchetta (alias **zinco**) is an award-winning Italian Communication Designer (graduated 110/110 cum laude) and Product Service System Design (PSSD) student at Politecnico di Milano, specialising in brand identities, service design, visual systems, editorial publications, digital products, and local-first software design.
 
-Winner of the **3rd Prize at the DBEW Award 2026** (Kookmin University Seoul & ADI) with the project **ALUA**, archived in the [Politecnico di Milano Research Repository](https://hdl.handle.net/11311/1315326). Student / alumnus of Politecnico di Milano.
+Winner of the **3rd Prize at the DBEW Award 2026** (Kookmin University Seoul & ADI) with the project **ALUA**, archived in the [Politecnico di Milano Research Repository](https://hdl.handle.net/11311/1315326).
 
 - Website: https://zinco.cc/
 - Portfolio: https://zinco.cc/portfolio.html
+- CV (PDF): https://zinco.cc/about/Francesco_Zanchetta_CV_short_compressed.pdf
 - About: https://zinco.cc/about/about.html
 - Publications: https://zinco.cc/publications/publications.html
 - Algorithms: https://zinco.cc/ALGORYTHMS/algorythms.html

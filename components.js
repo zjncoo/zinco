@@ -165,9 +165,49 @@ class ZincoFooter extends HTMLElement {
         return;
       }
 
+const SHORT_SHARE_URLS = {
+  'baas_is_back_in_town/baas.html': 'https://zinco.cc/baas/',
+  'poldi_pezzoli/poldi_pezzoli.html': 'https://zinco.cc/cpp/',
+  '3m_soluzioni_immobiliari/3m.html': 'https://zinco.cc/3m/',
+  'piedibus_mozzate/piedibus_mozzate.html': 'https://zinco.cc/piedibus/',
+  'fioreria_del_lago/fioreria_del_lago.html': 'https://zinco.cc/fdl/',
+  'amdecor/amdecor.html': 'https://zinco.cc/amdecor/',
+  'escapes/escapes.html': 'https://zinco.cc/escapes/',
+  'gizeta/gizeta.html': 'https://zinco.cc/gizeta/',
+  'dranks/dranks.html': 'https://zinco.cc/dranks/',
+  'beer/beer.html': 'https://zinco.cc/beer/',
+  'clotho/clotho.html': 'https://zinco.cc/clotho/',
+  'uni/uni.html': 'https://zinco.cc/uni/',
+  'about/about.html': 'https://zinco.cc/about/',
+  'publications/fomo/fomo.html': 'https://zinco.cc/fomo/',
+  'publications/zoom/zoom.html': 'https://zinco.cc/zoom/',
+  'publications/femvertising/femvertising.html': 'https://zinco.cc/femvertising/',
+  'publications/roxy_brandbook/roxy_brandbook.html': 'https://zinco.cc/roxy-book/',
+  'publications/nus_brandbook/nus_brandbook.html': 'https://zinco.cc/nus-book/',
+  'publications/fotografie_come_lettere_di _un_alfabeto/fotografia.html': 'https://zinco.cc/fotografia/',
+  "publications/cos'è_un_designer/history.html": 'https://zinco.cc/designer/',
+  'nus/nus.html': 'https://zinco.cc/NUS/',
+  'roxy/roxy.html': 'https://zinco.cc/ROXY/'
+};
+
       const shareBtn = e.target.closest && e.target.closest('[data-share-page]');
       if (shareBtn) {
-        const url = window.location.href;
+        let url = window.location.href;
+        const params = new URLSearchParams(window.location.search);
+        const videoProject = params.get('project');
+        const currentPath = decodeURIComponent(window.location.pathname).toLowerCase();
+        const shortEntry = Object.keys(SHORT_SHARE_URLS).find(k => currentPath.endsWith('/' + k));
+
+        if (window.location.pathname.endsWith('video-viewer.html') && videoProject) {
+          url = `https://zinco.cc/explore/${encodeURIComponent(videoProject)}/`;
+        } else if (shortEntry) {
+          url = SHORT_SHARE_URLS[shortEntry];
+        } else {
+          const canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical && canonical.href) {
+            url = canonical.href;
+          }
+        }
         const title = document.title || 'zinco';
         if (navigator.share) {
           navigator.share({ title, url }).catch(() => {});
